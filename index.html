@@ -1,0 +1,309 @@
+<!doctype html>
+<!-- Claude Agent Platform — doc-verified capability map by Srikanth Kanukollu
+     Live: https://sk4all.github.io/claude-enterprise-platform/
+     Every box verified against Anthropic's official documentation (platform.claude.com release notes + trust.anthropic.com), June 2026.
+     Lifecycle map of real Anthropic capabilities — not an official Anthropic product chart. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Enterprise Platform — Srikanth Kanukollu (SK-Recommended)</title>
+<meta name="author" content="Srikanth Kanukollu">
+<meta name="description" content="Claude Enterprise Platform — every Anthropic capability mapped to the agent lifecycle (Create, Operate, Govern, Evolve), verified box-by-box against Anthropic's documentation. By Srikanth Kanukollu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#FAF9F5; --cream:#F0EEE6; --slate:#151514; --warm:#6B645A; --warm-soft:#938B7E;
+    --line:#E7E1D5; --clay:#D97757;
+    --build:#D97757;  --build-d:#B85433; --build-t:#F7E9E1; --build-b:#EAC9B7;
+    --scale:#5285AD;  --scale-d:#3C648A; --scale-t:#E7EEF4; --scale-b:#C4D7E4;
+    --govern:#6E8F5E; --govern-d:#516C42;--govern-t:#E9EFE2; --govern-b:#CADBBD;
+    --opt:#C39A3A;    --opt-d:#937018;   --opt-t:#F4ECD5;   --opt-b:#E6D5A6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--cream);font-family:'Hanken Grotesk',system-ui,sans-serif;
+    display:flex;justify-content:center;padding:34px;color:var(--slate);}
+  .sheet{width:1520px;background:var(--ivory);border-radius:26px;padding:44px 50px 26px;
+    box-shadow:0 30px 80px rgba(21,21,20,.16);position:relative;overflow:hidden;}
+  .sheet::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;z-index:3;
+    background:linear-gradient(90deg,var(--build) 0 25%,var(--scale) 25% 50%,var(--govern) 50% 75%,var(--opt) 75% 100%);}
+
+  /* ---------- WATERMARK (subtle, non-distracting) ---------- */
+  .watermark{position:absolute;top:-12%;left:-12%;width:130%;height:130%;z-index:0;pointer-events:none;
+    transform:rotate(-22deg);opacity:.045;overflow:hidden;}
+  .watermark div{font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:32px;
+    letter-spacing:3px;color:var(--clay);white-space:nowrap;line-height:2.7;text-transform:uppercase;}
+  .content{position:relative;z-index:1;}
+
+  /* ---------- HEADER ---------- */
+  .eyebrow{font-size:14px;font-weight:700;letter-spacing:2.6px;text-transform:uppercase;color:var(--clay);
+    display:flex;align-items:center;gap:10px;}
+  .eyebrow::after{content:"";flex:1;height:1px;background:var(--line);}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:34px;margin-top:16px;}
+  .title-wrap{display:flex;align-items:flex-start;gap:18px;}
+  .tile{width:64px;height:64px;border-radius:16px;box-shadow:0 8px 20px rgba(217,119,87,.32);flex-shrink:0;margin-top:3px;}
+  .title{font-family:'Fraunces',serif;font-size:48px;font-weight:600;letter-spacing:-1px;line-height:1.02;}
+  .titlesub{font-size:16px;color:var(--warm);font-weight:500;line-height:1.5;max-width:600px;margin-top:9px;}
+  .titlesub b{color:var(--slate);font-weight:700;}
+  .skbadge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(150deg,#DC6038,#D97757);
+    color:#fff;font-size:12.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;padding:5px 12px;
+    border-radius:999px;margin-bottom:10px;box-shadow:0 5px 14px rgba(217,119,87,.32);}
+
+  /* author card (heavy branding) */
+  .author{border:1px solid var(--line);background:#fff;border-radius:16px;padding:15px 17px;min-width:350px;
+    box-shadow:0 8px 22px rgba(21,21,20,.06);}
+  .author .arow{display:flex;gap:13px;align-items:center;}
+  .mono{width:54px;height:54px;border-radius:14px;background:linear-gradient(150deg,#DC6038,#D97757);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:21px;flex-shrink:0;
+    box-shadow:0 6px 16px rgba(217,119,87,.32);font-family:'Fraunces',serif;}
+  .author .nm{font-weight:800;font-size:20px;letter-spacing:-.2px;}
+  .author .rl{font-size:13px;color:var(--warm);line-height:1.4;margin-top:1px;}
+  .pills{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap;}
+  .pill{font-size:12.5px;font-weight:700;border:1px solid var(--line);border-radius:8px;padding:5px 9px;color:var(--slate);
+    display:flex;align-items:center;gap:6px;}
+  .pill.solid{background:var(--slate);color:var(--ivory);border-color:var(--slate);}
+  .pdot{width:6px;height:6px;border-radius:50%;background:var(--clay);}
+  .pill.solid .pdot{background:var(--clay);}
+
+  /* ---------- LAYER BANDS ---------- */
+  .stack{display:flex;flex-direction:column;gap:15px;margin-top:26px;}
+  .band{border:1px solid var(--line);border-left:6px solid var(--c);border-radius:16px;overflow:hidden;
+    background:#fff;box-shadow:0 6px 18px rgba(21,21,20,.05);}
+  .l-build{--c:var(--build);--cd:var(--build-d);--ct:var(--build-t);--cb:var(--build-b);}
+  .l-scale{--c:var(--scale);--cd:var(--scale-d);--ct:var(--scale-t);--cb:var(--scale-b);}
+  .l-govern{--c:var(--govern);--cd:var(--govern-d);--ct:var(--govern-t);--cb:var(--govern-b);}
+  .l-opt{--c:var(--opt);--cd:var(--opt-d);--ct:var(--opt-t);--cb:var(--opt-b);}
+  .head{display:flex;align-items:center;gap:16px;padding:13px 24px;background:var(--ct);border-bottom:1px solid var(--cb);}
+  .num{font-family:'Fraunces',serif;font-size:31px;font-weight:600;color:var(--cd);line-height:1;min-width:42px;}
+  .lname{font-family:'Fraunces',serif;font-size:26px;font-weight:600;letter-spacing:-.3px;color:var(--slate);line-height:1;}
+  .ldesc{font-size:14.5px;color:var(--cd);font-weight:600;margin-top:3px;}
+  .body{padding:17px 24px 21px;}
+
+  .row{display:grid;gap:12px;margin-top:11px;}
+  .row:first-child{margin-top:0;}
+  .r2{grid-template-columns:repeat(2,1fr);} .r3{grid-template-columns:repeat(3,1fr);} .r4{grid-template-columns:repeat(4,1fr);}
+  .chip{position:relative;background:var(--ct);border:1px solid var(--cb);border-radius:12px;min-height:56px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    padding:10px 14px;font-size:16.5px;font-weight:600;color:var(--slate);line-height:1.22;}
+  .chip small{font-size:12px;color:var(--warm);font-weight:600;margin-top:3px;letter-spacing:.1px;}
+  .wide{grid-column:1 / -1;}
+  .tag{position:absolute;top:-10px;right:-8px;font-size:11px;font-weight:800;letter-spacing:.3px;padding:3px 8px;
+    border-radius:999px;line-height:1;box-shadow:0 3px 7px rgba(21,21,20,.16);}
+  .tag.new{background:var(--c);color:#fff;} .tag.ga{background:var(--slate);color:var(--ivory);}
+  .tag.beta{background:var(--ivory);color:var(--cd);border:1.4px solid var(--c);}
+  .build-split{display:grid;grid-template-columns:0.82fr 1.18fr;gap:26px;margin-top:15px;}
+  .subtag{font-size:14.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--cd);text-align:center;margin-bottom:10px;}
+
+  /* ---------- LEGEND / SOURCES / FOOTER ---------- */
+  .legend{display:flex;gap:22px;justify-content:center;align-items:center;margin:24px 0 4px;font-size:14px;color:var(--warm);font-weight:600;}
+  .lg{display:flex;align-items:center;gap:7px;}
+  .sw{font-size:11px;font-weight:800;padding:3px 7px;border-radius:999px;line-height:1;}
+  .sw.new{background:var(--clay);color:#fff;} .sw.beta{background:var(--ivory);color:var(--build-d);border:1.4px solid var(--clay);} .sw.ga{background:var(--slate);color:var(--ivory);}
+
+  .sources{font-size:12.5px;color:var(--warm-soft);text-align:center;line-height:1.6;margin-top:14px;
+    border-top:1px solid var(--line);padding-top:13px;}
+  .sources b{color:var(--warm);}
+
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:14px;
+    background:var(--slate);border-radius:16px;padding:17px 24px;color:var(--ivory);}
+  .foot .l{display:flex;align-items:center;gap:13px;}
+  .foot .mono2{width:46px;height:46px;border-radius:12px;background:linear-gradient(150deg,#DC6038,#D97757);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;font-family:'Fraunces',serif;}
+  .foot .nm{font-weight:800;font-size:17px;}
+  .foot .rl{font-size:13px;color:#C9C3B6;line-height:1.4;margin-top:1px;}
+  .foot .r{text-align:right;font-size:13px;color:#C9C3B6;line-height:1.6;}
+  .foot .r b{color:var(--ivory);font-weight:700;}
+  .foot a{color:#E8B59E;text-decoration:none;font-weight:700;}
+  .livebar{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:13px;font-size:14px;font-weight:700;color:var(--slate);}
+  .livebar .glb{width:9px;height:9px;border-radius:50%;background:var(--clay);box-shadow:0 0 0 4px rgba(217,119,87,.18);}
+  .livebar a{color:var(--clay);text-decoration:none;}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- WATERMARK -->
+  <div class="watermark">
+    <div>Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu ·</div>
+    <div>Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS ·</div>
+    <div>Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu ·</div>
+    <div>Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS ·</div>
+    <div>Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu ·</div>
+    <div>Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS ·</div>
+    <div>Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu ·</div>
+    <div>Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS ·</div>
+    <div>Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu ·</div>
+    <div>Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS ·</div>
+    <div>Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu ·</div>
+    <div>Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS ·</div>
+    <div>Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu ·</div>
+    <div>Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS ·</div>
+    <div>Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu ·</div>
+    <div>Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS · Srikanth Kanukollu · Enterprise AI OS ·</div>
+  </div>
+
+  <div class="content">
+
+  <!-- HEADER -->
+  <div class="eyebrow">Enterprise AI OS&nbsp;·&nbsp;SK-Recommended&nbsp;·&nbsp;Documentation-Verified</div>
+  <div class="top">
+    <div class="title-wrap">
+      <img class="tile" alt="Claude" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgdmlld0JveD0iMCAwIDEyOCAxMjgiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF8yMTI0Xzg4KSI+CjxyZWN0IHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiBmaWxsPSJ1cmwoI3BhaW50MF9saW5lYXJfMjEyNF84OCkiLz4KPHJlY3Qgb3BhY2l0eT0iMC4zNSIgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIGZpbGw9IiNEOTc3NTciLz4KPHBhdGggZD0iTTM1LjAxNTcgNzkuNjkzN0w1My40MzIyIDY5LjM2NjdMNTMuNzM1NyA2OC40NjIyTDUzLjQzMjIgNjcuOTU4NUg1Mi41MjE1TDQ5LjQzNTIgNjcuNzcwOEwzOC45MTE1IDY3LjQ4OTFMMjkuODA0NSA2Ny4xMTM2TDIwLjk1MDQgNjYuNjQ0MkwxOC43MjQzIDY2LjE3NDhMMTYuNjQ5OSA2My40MDUzTDE2Ljg1MjMgNjIuMDQ0TDE4LjcyNDMgNjAuNzc2NkwyMS40MDU4IDYxLjAxMTNMMjcuMzI1NCA2MS40MzM3TDM2LjIzIDYyLjA0NEw0Mi42NTU1IDYyLjQxOTVMNTIuMjE3OSA2My40MDUzSDUzLjczNTdMNTMuOTM4MSA2Mi43OTVMNTMuNDMyMiA2Mi40MTk1TDUzLjAyNzQgNjIuMDQ0TDQzLjgxOTIgNTUuODAwOEwzMy44NTIxIDQ5LjIyOTFMMjguNjQwOCA0NS40MjY5TDI1Ljg1ODEgNDMuNTAyNEwyNC40NDE1IDQxLjcxODZMMjMuODM0MyAzNy43NzU2TDI2LjM2NDEgMzQuOTU5MUwyOS44MDQ1IDM1LjE5MzhMMzAuNjY0NiAzNS40Mjg1TDM0LjE1NTYgMzguMTA0Mkw0MS41OTMgNDMuODc3OUw1MS4zMDcyIDUxLjAxMjlMNTIuNzIzOSA1Mi4xODY0TDUzLjI5NDMgNTEuODAxNEw1My4zODE2IDUxLjUyOTJMNTIuNzIzOSA1MC40NDk2TDQ3LjQ2MiA0MC45MjA2TDQxLjg0NiAzMS4yMDM5TDM5LjMxNjMgMjcuMTY2OUwzOC42NTg2IDI0Ljc3M0MzOC40MDM4IDIzLjc2ODMgMzguMjUzOCAyMi45MzcxIDM4LjI1MzggMjEuOTA5Nkw0MS4xMzc3IDE3Ljk2NjVMNDIuNzU2NyAxNy40NTAyTDQ2LjY1MjUgMTcuOTY2NUw0OC4yNzE1IDE5LjM3NDhMNTAuNzAwMSAyNC45MTM4TDU0LjU5NTggMzMuNTk3OEw2MC42NjcyIDQ1LjQyNjlMNjIuNDM4IDQ4Ljk0NzVMNjMuMzk5MyA1Mi4xODY0TDYzLjc1MzUgNTMuMTcyMkg2NC4zNjA2VjUyLjYwODlMNjQuODY2NiA0NS45NDMzTDY1Ljc3NzMgMzcuNzc1Nkw2Ni42ODggMjcuMjYwOEw2Ni45OTE1IDI0LjMwMzZMNjguNDU4OCAyMC43MzYxTDcxLjM5MzMgMTguODExNUw3My42NyAxOS44OTExTDc1LjU0MiAyMi41NjY3TDc1LjI4OSAyNC4zMDM2TDc0LjE3NiAzMS41MzI0TDcyLjAwMDQgNDIuODQ1Mkw3MC41ODM3IDUwLjQ0OTZINzEuMzkzM0w3Mi4zNTQ2IDQ5LjQ2MzhMNzYuMTk5NyA0NC4zOTQyTDgyLjYyNTIgMzYuMzIwNEw4NS40NTg1IDMzLjEyODRMODguNzk3OCAyOS42MDc5TDkwLjkyMjggMjcuOTE4SDk0Ljk3MDNMOTcuOTA0OCAzMi4zMzA0TDk2LjU4OTQgMzYuODgzN0w5Mi40NDA2IDQyLjE0MTFMODkuMDAwMiA0Ni42MDA0TDg0LjA2NzIgNTMuMjA5NUw4MS4wMDYyIDU4LjUyMzRMODEuMjgwNyA1OC45NjE4TDgyLjAxODEgNTguODk4OUw5My4xNDg5IDU2LjUwNUw5OS4xNjk3IDU1LjQyNTNMMTA2LjM1NCA1NC4yMDQ5TDEwOS41OTIgNTUuNzA3TDEwOS45NDYgNTcuMjU2TDEwOC42ODEgNjAuNDAxTDEwMC45OTEgNjIuMjc4N0w5MS45ODUzIDY0LjEwOTRMNzguNTc0NCA2Ny4yNjY0TDc4LjQyNTkgNjcuMzg1OEw3OC42MDEyIDY3LjY0NThMODQuNjQ5IDY4LjE5MzJMODcuMjI5NCA2OC4zMzRIOTMuNTUzN0wxMDUuMzQyIDY5LjIyNTlMMTA4LjQyOCA3MS4yNDQ0TDExMC4yNSA3My43MzIyTDEwOS45NDYgNzUuNjU2OEwxMDUuMTkgNzguMDUwOEw5OC44MTU1IDc2LjU0ODdMODMuODkwMSA3Mi45ODEyTDc4Ljc4MDEgNzEuNzEzOEg3OC4wNzE3VjcyLjEzNjJMODIuMzIxNyA3Ni4zMTRMOTAuMTYzOSA4My4zNTUxTDk5LjkyODYgOTIuNDYxNkwxMDAuNDM1IDk0LjcxNDhMOTkuMTY5NyA5Ni40OTg1TDk3Ljg1NDIgOTYuMzEwOEw4OS4yNTMyIDg5LjgzMjlMODUuOTEzOSA4Ni45MjI2TDc4LjQyNTkgODAuNTg1Nkg3Ny45MlY4MS4yNDI4TDc5LjY0MDIgODMuNzc3Nkw4OC43OTc4IDk3LjUzMTJMODkuMjUzMiAxMDEuNzU2TDg4LjU5NTQgMTAzLjExN0w4Ni4yMTc1IDEwMy45NjJMODMuNjM3MSAxMDMuNDkzTDc4LjIyMzUgOTUuOTM1Mkw3Mi43MDg3IDg3LjQ4NTlMNjguMjU2NCA3OS44ODE1TDY3LjcxODcgODAuMjIxTDY1LjA2ODkgMTA4LjUxNUw2My44NTQ3IDEwOS45NzFMNjEuMDIxNCAxMTEuMDVMNTguNjQzNCAxMDkuMjY2TDU3LjM3ODYgMTA2LjM1Nkw1OC42NDM0IDEwMC41ODJMNjAuMTYxMyA5My4wNzE5TDYxLjM3NTUgODcuMTEwNEw2Mi40ODg2IDc5LjY5MzdMNjMuMTY4NCA3Ny4yMTYxTDYzLjEwODMgNzcuMDUwM0w2Mi41NjUzIDc3LjE0MTZMNTYuOTczOCA4NC44MTAzTDQ4LjQ3MzkgOTYuMzEwOEw0MS43NDQ4IDEwMy40OTNMNDAuMTI1OCAxMDQuMTVMMzcuMzQzMSAxMDIuNjk1TDM3LjU5NjEgMTAwLjExM0wzOS4xNjQ1IDk3LjgxMjlMNDguNDczOSA4NS45ODM4TDU0LjA4OTkgNzguNjE0MUw1Ny43MDk0IDc0LjM4MzdMNTcuNjc0MiA3My43NzE4TDU3LjQ3NDQgNzMuNzU0OEwzMi43MzkgODkuODc5OUwyOC4zMzczIDkwLjQ0MzJMMjYuNDE0NyA4OC42NTk0TDI2LjY2NzYgODUuNzQ5MUwyNy41NzgzIDg0LjgxMDNMMzUuMDE1NyA3OS42OTM3WiIgZmlsbD0iI0ZBRjlGNSIvPgo8L2c+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50MF9saW5lYXJfMjEyNF84OCIgeDE9IjUyLjUiIHkxPSIxMjgiIHgyPSI1Mi41IiB5Mj0iMCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjREM2MDM4Ii8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0Q5Nzc1NyIvPgo8L2xpbmVhckdyYWRpZW50Pgo8Y2xpcFBhdGggaWQ9ImNsaXAwXzIxMjRfODgiPgo8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0id2hpdGUiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8L3N2Zz4K">
+      <div>
+        <div class="skbadge">★ SK-Recommended</div>
+        <div class="title">Claude Enterprise Platform</div>
+        <div class="titlesub">The reference platform <b>Srikanth Kanukollu recommends for running Claude in the enterprise</b> — every capability verified box-by-box against Anthropic's documentation (platform.claude.com), June 2026.</div>
+      </div>
+    </div>
+    <div class="author">
+      <div class="arow">
+        <div class="mono">SK</div>
+        <div>
+          <div class="nm">Srikanth Kanukollu</div>
+          <div class="rl">Enterprise AI OS Architect<br>Agentic AI&nbsp;·&nbsp;AI FinOps&nbsp;·&nbsp;AI Governance</div>
+        </div>
+      </div>
+      <div class="pills">
+        <div class="pill"><span class="pdot"></span>linkedin.com/in/s-agi</div>
+        <div class="pill"><span class="pdot"></span>sk4all.substack.com</div>
+        <div class="pill solid"><span class="pdot"></span>sk4all.github.io</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LAYER STACK -->
+  <div class="stack">
+
+    <!-- 01 COMPOSE -->
+    <div class="band l-build">
+      <div class="head"><span class="num">01</span><div><div class="lname">Create</div><div class="ldesc">Create agents · connect models, tools &amp; data</div></div></div>
+      <div class="body">
+        <div class="row r4">
+          <div class="chip">Claude Agent SDK</div>
+          <div class="chip">ant CLI<span class="tag new">New</span></div>
+          <div class="chip">Claude Code</div>
+          <div class="chip">Claude Cowork</div>
+        </div>
+        <div class="build-split">
+          <div>
+            <div class="subtag">Claude models</div>
+            <div class="row r2">
+              <div class="chip">Claude Opus 4.8<span class="tag ga">GA</span></div>
+              <div class="chip">Claude Sonnet 4.6</div>
+              <div class="chip">Claude Haiku 4.5</div>
+              <div class="chip">Claude Fable 5<span class="tag new">New</span></div>
+            </div>
+            <div class="row">
+              <div class="chip wide">Amazon Bedrock · Vertex AI · Microsoft Foundry · Claude Platform on AWS</div>
+            </div>
+          </div>
+          <div>
+            <div class="subtag">Tools &amp; data</div>
+            <div class="row r3">
+              <div class="chip">MCP connector</div>
+              <div class="chip">Connectors</div>
+              <div class="chip">Tool use<span class="tag ga">GA</span></div>
+              <div class="chip">Web search &amp; fetch<span class="tag ga">GA</span></div>
+              <div class="chip">Code execution<span class="tag ga">GA</span></div>
+              <div class="chip">Files API<span class="tag beta">Beta</span></div>
+              <div class="chip">Agent Skills<span class="tag beta">Beta</span></div>
+              <div class="chip">Citations</div>
+              <div class="chip">Computer use</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 OPERATE -->
+    <div class="band l-scale">
+      <div class="head"><span class="num">02</span><div><div class="lname">Operate</div><div class="ldesc">Run &amp; scale agents reliably in production</div></div></div>
+      <div class="body">
+        <div class="row r4">
+          <div class="chip">Claude Managed Agents<span class="tag beta">Beta</span></div>
+          <div class="chip">Agent sessions<span class="tag beta">Beta</span></div>
+          <div class="chip">Sandboxing</div>
+          <div class="chip">Memory tool<span class="tag ga">GA</span></div>
+        </div>
+        <div class="row r4">
+          <div class="chip">Prompt caching<span class="tag ga">GA</span></div>
+          <div class="chip">Message Batches API<span class="tag ga">GA</span></div>
+          <div class="chip">1M-token context<span class="tag ga">GA</span></div>
+          <div class="chip">Context editing</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 GOVERN -->
+    <div class="band l-govern">
+      <div class="head"><span class="num">03</span><div><div class="lname">Govern</div><div class="ldesc">Secure, control &amp; account for every agent</div></div></div>
+      <div class="body">
+        <div class="row r4">
+          <div class="chip">Admin API<span class="tag ga">GA</span></div>
+          <div class="chip">Usage &amp; Cost API<span class="tag ga">GA</span></div>
+          <div class="chip">Rate Limits API</div>
+          <div class="chip">Workspaces</div>
+        </div>
+        <div class="row r4">
+          <div class="chip">Data residency</div>
+          <div class="chip">Zero data retention</div>
+          <div class="chip">Guardrails &amp; refusals</div>
+          <div class="chip">Trust Center<small>SOC 2 II · ISO 27001 · ISO 42001 · HIPAA · FedRAMP High</small></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 EVOLVE -->
+    <div class="band l-opt">
+      <div class="head"><span class="num">04</span><div><div class="lname">Evolve</div><div class="ldesc">Measure, improve &amp; prove value</div></div></div>
+      <div class="body">
+        <div class="row r4">
+          <div class="chip">Evaluations</div>
+          <div class="chip">Prompt generator</div>
+          <div class="chip">Cache diagnostics<span class="tag beta">Beta</span></div>
+          <div class="chip">Outcomes<span class="tag beta">Beta</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <div class="lg"><span class="sw new">New</span> Launched within ~30 days</div>
+    <div class="lg"><span class="sw beta">Beta</span> Public beta / preview</div>
+    <div class="lg"><span class="sw ga">GA</span> Generally available</div>
+  </div>
+
+  <!-- LIVE BAR -->
+  <div class="livebar"><span class="glb"></span> Live &amp; always current at <a href="https://sk4all.github.io/claude-enterprise-platform/">sk4all.github.io/claude-enterprise-platform</a></div>
+
+  <!-- SOURCES -->
+  <div class="sources">
+    <b>Every item verified against Anthropic's official documentation, June 2026.</b> &nbsp;Primary sources:
+    Claude Platform release notes (platform.claude.com/docs/en/release-notes) · Managed Agents docs (platform.claude.com/docs/en/managed-agents) ·
+    Agent SDK docs (code.claude.com/docs) · Trust Center (trust.anthropic.com). Maturity tags reflect documented status on the verification date and may change.
+  </div>
+
+  <!-- FOOTER -->
+  <div class="foot">
+    <div class="l">
+      <div class="mono2">SK</div>
+      <div>
+        <div class="nm">Srikanth Kanukollu</div>
+        <div class="rl">Enterprise AI OS Architect · Agentic AI · AI FinOps · AI Governance</div>
+      </div>
+    </div>
+    <div class="r">
+      <b>Building Enterprise AI Operating Systems</b><br>
+      <a>linkedin.com/in/s-agi</a> &nbsp;·&nbsp; <a>sk4all.substack.com</a> &nbsp;·&nbsp; <a>sk4all.github.io/claude-enterprise-platform</a><br>
+      © 2026 Srikanth Kanukollu · Lifecycle map of real Anthropic capabilities, not an official Anthropic product chart.
+    </div>
+  </div>
+
+  </div><!-- /content -->
+</div>
+</body>
+</html>
